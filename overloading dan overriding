@@ -1,0 +1,73 @@
+package polymorphism;
+
+/**
+ *
+ * @author ASUS
+ */
+
+class Kalkulator {
+    int tambah(int a, int b) {
+        return a + b;
+    }
+
+    int tambah(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    double tambah(double a, double b) {
+        return a + b;
+    }
+}
+public class overloading {
+    public static void main(String[] args) {
+        Kalkulator k = new Kalkulator();
+
+        System.out.println(k.tambah(2, 3));      // 5
+        System.out.println(k.tambah(2, 3, 4));   // 9
+        System.out.println(k.tambah(2.5, 3.5));  // 6.0
+    }
+}
+
+
+
+
+
+package polymorphism;
+
+/**
+ *
+ * @author ASUS
+ */
+// superclass
+class Hewan {
+    void suara() {
+        System.out.println("Hewan bersuara");
+    }
+}
+
+// subclass
+class Kucing extends Hewan {
+    @Override
+    void suara() {
+        System.out.println("Meong");
+    }
+}
+
+class Anjing extends Hewan {
+    @Override
+    void suara() {
+        System.out.println("Guk guk");
+    }
+}
+
+// class utama (WAJIB ada main)
+public class overriding {
+    public static void main(String[] args) {
+
+        Hewan h1 = new Kucing();
+        Hewan h2 = new Anjing();
+
+        h1.suara(); // Meong
+        h2.suara(); // Guk guk
+    }
+}
